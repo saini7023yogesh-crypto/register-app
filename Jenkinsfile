@@ -25,5 +25,15 @@ pipeline {
                 sh "mvn test"
             }
         }
+        stage("SonarQube Analysis") {
+    steps {
+        script {
+            withSonarQubeEnv('SonarQube-Server') {
+                sh "mvn sonar:sonar"
+            }
+        }
+    }
+}
+
     }
 }
