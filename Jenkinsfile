@@ -28,7 +28,7 @@ pipeline {
         stage("SonarQube Analysis") {
     steps {
         script {
-            withSonarQubeEnv('SonarQube-Server') {
+            withSonarQubeEnv('jenkins-sonarqube-token') {
                 sh "mvn sonar:sonar"
             }
         }
